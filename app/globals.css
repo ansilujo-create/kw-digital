@@ -3,3 +3,15 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:80px}.hero-visual{height:390px;margin-top:20px}.hero-bottom{bottom:20px}.intro{grid-template-columns:1fr;gap:28px}.intro-content{flex-direction:column;gap:20px}.section-head{align-items:flex-start;flex-direction:column;gap:25px}.service-grid{grid-template-columns:repeat(2,1fr)}.approach-layout{gap:40px}.contact-panel{padding:38px;gap:35px}.contact-right{padding-left:30px}}
 @media(max-width:600px){.container{width:min(100% - 36px,1160px)}.nav{height:70px}.nav-links{display:none}.nav-cta{font-size:10px;padding:10px}.hero{min-height:auto;padding-top:75px;padding-bottom:85px}.hero h1{font-size:51px;letter-spacing:-3.5px}.hero-lead{font-size:13px}.hero-visual{height:310px;margin:25px -10px 0}.core{width:145px;height:145px}.core-inner{font-size:36px}.orbit-one{width:300px;height:190px}.orbit-two{width:350px;height:250px}.card-top{top:28px;right:0;font-size:8px}.card-bottom{bottom:38px;left:0}.visual-caption{bottom:0}.hero-note{margin-top:42px}.section{padding-top:80px;padding-bottom:80px}.intro h2,.section-head h2,.approach h2,.contact h2{font-size:36px}.service-grid{grid-template-columns:1fr}.service-card{min-height:230px}.service-card h3{margin-top:28px}.service-card p{min-height:0}.approach-layout{grid-template-columns:1fr;gap:35px}.statement{padding:60px 0}.statement p{font-size:31px}.contact-panel{grid-template-columns:1fr;padding:28px 22px;gap:35px}.contact-right{border-left:0;border-top:1px solid var(--line);padding:28px 0 0}.email-link{font-size:16px}.footer-main{flex-wrap:wrap;gap:20px}.footer-links{width:100%;margin-left:0;padding-top:12px}.footer-bottom{font-size:7px}}
 .legal{padding-top:70px;padding-bottom:110px;max-width:850px}.back{display:inline-block;color:#91baff;font-size:12px;margin-bottom:55px}.legal h1{font-size:48px;letter-spacing:-2px;margin:20px 0 28px}.legal h2{font-size:18px;margin:34px 0 10px}.legal p{font-size:13px;line-height:1.9;color:#aebbd0}.legal-warning{padding:16px 18px;border:1px solid rgba(255,185,75,.35);background:rgba(255,185,75,.06);color:#f0c98b!important;border-radius:4px}
+
+/* Feinschliff: Fokuszustände, sanfte Bewegung und reduzierte Bewegung respektieren */
+a:focus-visible{outline:2px solid #78b4ff;outline-offset:4px;border-radius:3px}
+::selection{background:rgba(67,140,255,.35);color:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy{animation:kwFadeUp .7s ease both}
+  .hero-visual{animation:kwFadeUp .9s .08s ease both}
+  .service-card{will-change:transform}
+  .button,.nav-cta,.text-link{transition:transform .2s ease,filter .2s ease,border-color .2s ease}
+}
+@keyframes kwFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
